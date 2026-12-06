@@ -26,7 +26,6 @@ public class DatabaseConnection {
                     pro.getProperty("db.user"),
                     pro.getProperty("db.password")
             );
-            IO.println("Connect to database successfully");
         }catch (ClassNotFoundException | SQLException e){
             e.printStackTrace();
         } catch (IOException e) {
