@@ -64,4 +64,18 @@ public class DatabaseConnection {
         }
         return rs;
     }
+
+    public void closeConnection() {
+        try {
+            if (rs != null) {
+                rs.close();
+            } else if (pstm != null) {
+                pstm.close();
+            } else if (cnx != null) {
+                cnx.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }

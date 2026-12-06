@@ -9,6 +9,8 @@ public class Student {
     private String program;
     private String level;
 
+    public Student() {}
+
     public Student(int id, String studentNumber, String firstName, String lastName, String email, String program, String level) {
         this.id = id;
         this.studentNumber = studentNumber;
