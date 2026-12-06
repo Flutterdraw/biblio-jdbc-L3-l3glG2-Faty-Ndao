@@ -30,7 +30,7 @@ public class DatabaseConnection {
         }catch (ClassNotFoundException | SQLException e){
             e.printStackTrace();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Erreur lors du chargement de db.properties ",e);
         }
     }
 
@@ -48,12 +48,20 @@ public class DatabaseConnection {
     }
 
     public int ExecuteUpdate() {
-        connect();
         try {
-            return pstm.executeQuery();
+            ok = pstm.executeUpdate();
         }  catch (SQLException e) {
             e.printStackTrace();
         }
+        return ok;
+    }
 
+    public ResultSet executeQuery(){
+        try {
+            rs = pstm.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return rs;
     }
 }
