@@ -11,6 +11,8 @@ public class Loan {
     private LocalDate returnDate;
     private int penalty;
 
+    public Loan() {}
+
     public Loan(int id, Student student, Book book, LocalDate loanDate, LocalDate dueDate, LocalDate returnDate, int penalty) {
         this.id = id;
         this.student = student;

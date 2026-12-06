@@ -16,7 +16,7 @@ public class StudentDaoImp implements StudentDao<Student, Integer> {
 
     @Override
     public Student save(Student st) {
-        String sql = "INSERT INTO students (student_number, last_name, first_name, email, program, level) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO student (student_number, last_name, first_name, email, program, level) VALUES (?, ?, ?, ?, ?, ?)";
         try {
             db.initPrepar(sql);
             db.getPstm().setString(1, st.getStudentNumber());
@@ -40,7 +40,7 @@ public class StudentDaoImp implements StudentDao<Student, Integer> {
 
     @Override
     public Optional<Student> findById(Integer ID) {
-        String sql = "SELECT * FROM students WHERE id = ?";
+        String sql = "SELECT * FROM student WHERE id = ?";
         try {
             db.initPrepar(sql);
             db.getPstm().setInt(1, ID);
@@ -66,7 +66,7 @@ public class StudentDaoImp implements StudentDao<Student, Integer> {
 
     @Override
     public List<Student> findAll() {
-        String sql = "SELECT * FROM students";
+        String sql = "SELECT * FROM student";
         List<Student> students = new ArrayList<>();
         try {
             db.initPrepar(sql);
@@ -92,7 +92,7 @@ public class StudentDaoImp implements StudentDao<Student, Integer> {
 
     @Override
     public boolean update(Student st) {
-        String sql = "UPDATE students SET student_number = ?, last_name = ?, first_name = ?, email = ?, program = ?, level = ? WHERE id = ?";
+        String sql = "UPDATE student SET student_number = ?, last_name = ?, first_name = ?, email = ?, program = ?, level = ? WHERE id = ?";
         try {
             db.initPrepar(sql);
             db.getPstm().setString(1, st.getStudentNumber());
@@ -117,7 +117,7 @@ public class StudentDaoImp implements StudentDao<Student, Integer> {
 
     @Override
     public boolean deleteById(Integer ID) {
-        String sql = "DELETE FROM students WHERE id = ?";
+        String sql = "DELETE FROM student WHERE id = ?";
         try {
             db.initPrepar(sql);
             db.getPstm().setInt(1, ID);

@@ -7,19 +7,21 @@ public class Book {
     private int publicationYear;
     private String publisher;
     private int pageCount;
-    private int totalPages;
+    private int totalCopies;
     private int availableCopies;
     private Category category;
     private Author author;
 
-    public Book(int id, String isbn, String title, int publicationYear, String publisher, int pageCount, int totalPages, int availableCopies, Category category, Author author) {
+    public Book() {}
+
+    public Book(int id, String isbn, String title, int publicationYear, String publisher, int pageCount, int totalCopies, int availableCopies, Category category, Author author) {
         this.id = id;
         this.isbn = isbn;
         this.title = title;
         this.publicationYear = publicationYear;
         this.publisher = publisher;
         this.pageCount = pageCount;
-        this.totalPages = totalPages;
+        this.totalCopies = totalCopies;
         this.availableCopies = availableCopies;
         this.category = category;
         this.author = author;
@@ -73,12 +75,12 @@ public class Book {
         this.pageCount = pageCount;
     }
 
-    public int getTotalPages() {
-        return totalPages;
+    public int getTotalCopies() {
+        return totalCopies;
     }
 
-    public void setTotalPages(int totalPages) {
-        this.totalPages = totalPages;
+    public void setTotalCopies(int totalCopies) {
+        this.totalCopies = totalCopies;
     }
 
     public int getAvailableCopies() {
@@ -114,7 +116,7 @@ public class Book {
                 ", publicationYear=" + publicationYear +
                 ", publisher='" + publisher + '\'' +
                 ", pageCount=" + pageCount +
-                ", totalPages=" + totalPages +
+                ", totalCopies=" + totalCopies +
                 ", availableCopies=" + availableCopies +
                 ", category=" + category +
                 ", author=" + author +
