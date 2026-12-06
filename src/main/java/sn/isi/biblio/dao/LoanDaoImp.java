@@ -72,6 +72,31 @@ public class LoanDaoImp implements LoanDao<Loan, Integer> {
     }
 
     @Override
+    public Optional<Loan> findOverdue() {
+        String sql = "select * from loan where due_date < now()";
+        try {
+            db.initPrepar(sql);
+            rs = db.executeQuery();
+            if (rs != null && rs.next()) {
+                Loan loan = new Loan();
+                loan.setId(rs.getInt("id"));
+                loan.setStudent((Student) studentDao.findById(rs.getInt("student_id")).orElse(null));
+                loan.setBook((Book) bookDao.findById(rs.getInt("book_id")).orElse(null));
+                loan.setLoanDate(rs.getDate("loan_date").toLocalDate());
+                loan.setDueDate(rs.getDate("due_date").toLocalDate());
+                loan.setReturnDate(rs.getDate("return_date").toLocalDate());
+                loan.setPenalty(rs.getInt("penalty"));
+                return Optional.of(loan);
+            }
+            return Optional.empty();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        } finally {
+            db.closeConnection();
+        }
+    }
+
+    @Override
     public List<Loan> findAll() {
         String sql = "select * from loan";
         List<Loan> loans = new ArrayList<>();

@@ -73,6 +73,32 @@ public class BookDaoImp implements BookDao<Book, Integer> {
     }
 
     @Override
+    public Optional<Book> findByTitle(String keyword) {
+        String sql = "SELECT * FROM book WHERE title = ?";
+        try {
+            db.initPrepar(sql);
+            db.getPstm().setString(1, keyword);
+            rs = db.getPstm().executeQuery();
+            if (rs != null && rs.next()) {
+                Book book = new Book();
+                book.setId(rs.getInt("id"));
+                book.setTitle(rs.getString("title"));
+                book.setPublicationYear(rs.getInt("publication_year"));
+                book.setPublisher(rs.getString("publisher"));
+                book.setPageCount(rs.getInt("page_count"));
+                book.setAvailableCopies(rs.getInt("available_copies"));
+                book.setAuthor(authorDaoImp.findById(rs.getInt("author_id")).orElse(null));
+                book.setCategory(categoryDaoImp.findById(rs.getInt("category_id")).orElse(null));
+                book.setTotalCopies(rs.getInt("total_copies"));
+                return Optional.of(book);
+            }
+            return Optional.empty();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
     public List<Book> findAll() {
         String sql = "SELECT * FROM book";
         List<Book> books = new ArrayList<>();

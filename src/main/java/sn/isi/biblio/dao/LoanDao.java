@@ -7,6 +7,7 @@ public interface LoanDao<T, ID> {
     T save(T entity);
     // INSERT, renvoie l'entité avec son id généré
     Optional<T> findById(ID id);
+    Optional<T> findOverdue();
     List<T> findAll();
     boolean update(T entity);
     boolean deleteById(ID id);
