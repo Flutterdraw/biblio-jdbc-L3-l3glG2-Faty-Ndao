@@ -1,3 +1,5 @@
+package sn.isi.biblio;
+
 import sn.isi.biblio.config.DatabaseConnection;
 
 public class Main {

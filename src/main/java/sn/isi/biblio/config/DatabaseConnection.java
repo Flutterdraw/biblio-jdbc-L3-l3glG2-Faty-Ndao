@@ -16,10 +16,12 @@ public class DatabaseConnection {
 
     private void connect() {
         try {
+            // Pour charger les éléments du fichier en propriété lisible pour la classe
             Properties pro = new Properties();
             pro.load(
                     getClass().getClassLoader().getResourceAsStream("db.properties")
             );
+            // Pour appeler le driver et se connecter à notre Database
             Class.forName("org.postgresql.Driver");
             cnx = DriverManager.getConnection(
                     pro.getProperty("db.url"),
